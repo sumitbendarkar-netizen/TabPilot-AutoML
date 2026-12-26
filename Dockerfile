@@ -6,4 +6,4 @@ RUN pip install --no-cache-dir --only-binary=:all: -r requirements.txt
 COPY tabpilot/ tabpilot/
 COPY tests/ tests/
 COPY results/ results/
-CMD ["python","-m","tabpilot.train","--out","replay"]
+CMD ["python","-m","tabpilot.train","--replay","results","--out","replay"]

@@ -83,6 +83,18 @@ class DataChecks(unittest.TestCase):
                     (row["tp"] + row["tn"]) / r["test"], row["accuracy"]
                 )
 
+    def test_optimizer_can_reconstruct_the_logged_search(self):
+        run = artifact("run")
+        if run.get("mode") == "replay":
+            self.skipTest("Reference already uses replay mode")
+        vectors = space(candidates(run["seed"]))
+        ids, scores = [], []
+        for trial in artifact("trials"):
+            idx = acquire(vectors, ids, scores)
+            self.assertEqual(idx, trial["candidate"])
+            ids.append(idx)
+            scores.append(trial["auc"])
+
     def test_scenarios(self):
         demo = artifact("scenarios")
         self.assertEqual(

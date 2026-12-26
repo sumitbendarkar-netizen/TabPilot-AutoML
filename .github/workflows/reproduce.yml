@@ -20,7 +20,7 @@ jobs:
         run: |
           docker build -t tabpilot .
           docker run --rm tabpilot python -m unittest discover -s tests -v
-      - name: Train and evaluate from scratch
+      - name: Refit recorded configurations from raw inputs
         if: github.event_name != 'pull_request'
         run: |
           mkdir -p replay
@@ -32,11 +32,15 @@ jobs:
           def get(path):
               return json.loads(Path(path,"metrics.json").read_text())
           actual,expected=get("replay"),get("results")
+          def trial(path):
+              return json.loads(Path(path,"run.json").read_text())["trial"]
+          if trial("replay")!=trial("results"):
+              raise SystemExit("Selected trial changed")
           for name in ["winner","baseline"]:
               for key in ["auc","ap"]:
                   diff=abs(actual[name][key]-expected[name][key])
                   print(name,key,actual[name][key],"absolute difference",diff)
-                  if diff>.005:
+                  if diff>.0005:
                       raise SystemExit("Check divergence from the recorded experiment")
           PY
       - uses: actions/upload-artifact@v4

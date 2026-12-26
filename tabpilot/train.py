@@ -23,7 +23,16 @@ def write(path, obj):
     path.write_text(json.dumps(obj, indent=2, allow_nan=False) + "\n")
 
 
-def run(out, seed, budget):
+def run(out, seed, budget, replay=None):
+    planned = None
+    if replay:
+        if replay.resolve() == out.resolve():
+            raise ValueError("Use a different output directory for replay.")
+        recorded = json.loads((replay / "run.json").read_text())
+        planned = json.loads((replay / "trials.json").read_text())
+        seed, budget = recorded["seed"], recorded["budget"]
+        if len(planned) != budget or recorded["sha256"] != SHA:
+            raise ValueError("Incomplete or incompatible reference experiment.")
     out.mkdir(exist_ok=True, parents=True)
     X, y = load()
     X, hold, y, target = train_test_split(
@@ -62,7 +71,9 @@ def run(out, seed, budget):
     trials, ids, scores = [], [], []
     for i in range(budget):
         t = perf_counter()
-        idx = acquire(vectors, ids, scores)
+        idx = planned[i]["candidate"] if planned else acquire(vectors, ids, scores)
+        if planned and (pool[idx] != planned[i]["spec"] or idx in ids):
+            raise ValueError("Candidate pool has changed since the recorded search.")
         spec = pool[idx]
         aucs = cross_val_score(
             pipeline(spec, seed),
@@ -109,6 +120,7 @@ def run(out, seed, budget):
             seconds=round(seconds, 2),
             grid_seconds=round(grid_seconds, 2),
             sha256=SHA,
+            mode="replay" if planned else "search",
         ),
     )
     from .evaluate import evaluate
@@ -126,6 +138,11 @@ if __name__ == "__main__":
         "--trials", type=int, default=30, choices=range(6, 541), metavar="6..540"
     )
     p.add_argument("--out", type=Path, default=Path("results"))
+    p.add_argument(
+        "--replay",
+        type=Path,
+        help="Directory of recorded trials. Reuse their seed and budget, refitting from raw data.",
+    )
     args = p.parse_args()
     with threadpool_limits(limits=1):
-        run(args.out, args.seed, args.trials)
+        run(args.out, args.seed, args.trials, args.replay)
