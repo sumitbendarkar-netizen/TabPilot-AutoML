@@ -1,0 +1,154 @@
+[
+  {
+    "spec": {
+      "family": "Logistic regression",
+      "numeric": "median",
+      "category": "most_frequent",
+      "scale": "standard",
+      "keep": 100,
+      "rare": 20,
+      "C": 0.01,
+      "class_weight": null
+    },
+    "auc": 0.7869850274667414,
+    "folds": [
+      0.7877122733308269,
+      0.7859933185038182,
+      0.787249490565579
+    ],
+    "seconds": 0.771
+  },
+  {
+    "spec": {
+      "family": "Logistic regression",
+      "numeric": "median",
+      "category": "most_frequent",
+      "scale": "standard",
+      "keep": 100,
+      "rare": 20,
+      "C": 0.01,
+      "class_weight": "balanced"
+    },
+    "auc": 0.788799595024631,
+    "folds": [
+      0.7909269852011571,
+      0.7866049136203834,
+      0.7888668862523525
+    ],
+    "seconds": 0.755
+  },
+  {
+    "spec": {
+      "family": "Logistic regression",
+      "numeric": "median",
+      "category": "most_frequent",
+      "scale": "standard",
+      "keep": 100,
+      "rare": 20,
+      "C": 0.1,
+      "class_weight": null
+    },
+    "auc": 0.7897646281186118,
+    "folds": [
+      0.7918180338996778,
+      0.7859885890340523,
+      0.7914872614221051
+    ],
+    "seconds": 0.805
+  },
+  {
+    "spec": {
+      "family": "Logistic regression",
+      "numeric": "median",
+      "category": "most_frequent",
+      "scale": "standard",
+      "keep": 100,
+      "rare": 20,
+      "C": 0.1,
+      "class_weight": "balanced"
+    },
+    "auc": 0.7900649079621674,
+    "folds": [
+      0.7922595340509793,
+      0.7866335393584399,
+      0.7913016504770832
+    ],
+    "seconds": 0.91
+  },
+  {
+    "spec": {
+      "family": "Logistic regression",
+      "numeric": "median",
+      "category": "most_frequent",
+      "scale": "standard",
+      "keep": 100,
+      "rare": 20,
+      "C": 1.0,
+      "class_weight": null
+    },
+    "auc": 0.7897361683268627,
+    "folds": [
+      0.7920056362003904,
+      0.7848477081694787,
+      0.7923551606107189
+    ],
+    "seconds": 1.137
+  },
+  {
+    "spec": {
+      "family": "Logistic regression",
+      "numeric": "median",
+      "category": "most_frequent",
+      "scale": "standard",
+      "keep": 100,
+      "rare": 20,
+      "C": 1.0,
+      "class_weight": "balanced"
+    },
+    "auc": 0.7900176409222267,
+    "folds": [
+      0.7920321876096024,
+      0.7860569589127728,
+      0.7919637762443048
+    ],
+    "seconds": 1.092
+  },
+  {
+    "spec": {
+      "family": "Logistic regression",
+      "numeric": "median",
+      "category": "most_frequent",
+      "scale": "standard",
+      "keep": 100,
+      "rare": 20,
+      "C": 10.0,
+      "class_weight": null
+    },
+    "auc": 0.7895601546099621,
+    "folds": [
+      0.7919037451675398,
+      0.7844200645348595,
+      0.792356654127487
+    ],
+    "seconds": 0.998
+  },
+  {
+    "spec": {
+      "family": "Logistic regression",
+      "numeric": "median",
+      "category": "most_frequent",
+      "scale": "standard",
+      "keep": 100,
+      "rare": 20,
+      "C": 10.0,
+      "class_weight": "balanced"
+    },
+    "auc": 0.7899608872850363,
+    "folds": [
+      0.7919511228383522,
+      0.7858831301555887,
+      0.7920484088611678
+    ],
+    "seconds": 1.11
+  }
+]

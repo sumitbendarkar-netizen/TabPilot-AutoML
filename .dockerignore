@@ -1,0 +1,8 @@
+*
+!requirements.txt
+!tabpilot/
+!tests/
+!results/
+**/__pycache__
+**/*.joblib
+

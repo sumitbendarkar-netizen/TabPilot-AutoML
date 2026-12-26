@@ -1,0 +1,4 @@
+age,job,marital,education,default,housing,loan,contact,day_of_week,campaign,pdays,previous,poutcome,month,emp.var.rate,cons.price.idx,cons.conf.idx,euribor3m,nr.employed
+25,technician,married,high.school,no,yes,no,cellular,thu,1,999,0,nonexistent,apr,-1.8,93.075,-47.1,1.405,5099.1
+25,technician,married,high.school,no,yes,no,cellular,thu,1,6,1,success,apr,-1.8,93.075,-47.1,1.405,5099.1
+25,management,married,high.school,no,yes,no,cellular,thu,1,999,0,nonexistent,may,1.1,93.994,-36.4,4.857,5191.0

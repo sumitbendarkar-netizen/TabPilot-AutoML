@@ -1,0 +1,740 @@
+[
+  {
+    "number": 1,
+    "candidate": 0,
+    "phase": "Initial",
+    "spec": {
+      "family": "Logistic regression",
+      "numeric": "median",
+      "category": "most_frequent",
+      "scale": "robust",
+      "keep": 75,
+      "rare": 20,
+      "C": 1.41253
+    },
+    "auc": 0.7896485210187455,
+    "folds": [
+      0.7911747430383657,
+      0.7852251530460566,
+      0.7925456669718143
+    ],
+    "seconds": 1.038
+  },
+  {
+    "number": 2,
+    "candidate": 1,
+    "phase": "Initial",
+    "spec": {
+      "family": "Extra trees",
+      "numeric": "mean",
+      "category": "constant",
+      "scale": "standard",
+      "keep": 90,
+      "rare": 75,
+      "leaf": 10,
+      "depth": 30,
+      "features": 0.8
+    },
+    "auc": 0.7785217657804497,
+    "folds": [
+      0.782131416033948,
+      0.7771604943905585,
+      0.7762733869168429
+    ],
+    "seconds": 18.6
+  },
+  {
+    "number": 3,
+    "candidate": 2,
+    "phase": "Initial",
+    "spec": {
+      "family": "Histogram boosting",
+      "numeric": "mean",
+      "category": "most_frequent",
+      "scale": "standard",
+      "keep": 100,
+      "rare": 20,
+      "leaf": 60,
+      "nodes": 15,
+      "rounds": 60,
+      "rate": 0.12,
+      "l2": 10.0
+    },
+    "auc": 0.799603017711477,
+    "folds": [
+      0.8048909936043463,
+      0.7994873254773798,
+      0.794430734052705
+    ],
+    "seconds": 2.59
+  },
+  {
+    "number": 4,
+    "candidate": 3,
+    "phase": "Initial",
+    "spec": {
+      "family": "Logistic regression",
+      "numeric": "mean",
+      "category": "constant",
+      "scale": "none",
+      "keep": 90,
+      "rare": 20,
+      "C": 0.02309
+    },
+    "auc": 0.787068235711131,
+    "folds": [
+      0.7871119625631768,
+      0.7854984666146315,
+      0.7885942779555846
+    ],
+    "seconds": 0.944
+  },
+  {
+    "number": 5,
+    "candidate": 4,
+    "phase": "Initial",
+    "spec": {
+      "family": "Extra trees",
+      "numeric": "median",
+      "category": "most_frequent",
+      "scale": "none",
+      "keep": 55,
+      "rare": 75,
+      "leaf": 20,
+      "depth": 15,
+      "features": 0.5
+    },
+    "auc": 0.7930811203909208,
+    "folds": [
+      0.7965319876857883,
+      0.7888480513464428,
+      0.7938633221405315
+    ],
+    "seconds": 5.674
+  },
+  {
+    "number": 6,
+    "candidate": 5,
+    "phase": "Initial",
+    "spec": {
+      "family": "Histogram boosting",
+      "numeric": "median",
+      "category": "most_frequent",
+      "scale": "none",
+      "keep": 75,
+      "rare": 5,
+      "leaf": 100,
+      "nodes": 15,
+      "rounds": 150,
+      "rate": 0.09,
+      "l2": 10.0
+    },
+    "auc": 0.798562520534127,
+    "folds": [
+      0.8012442820088232,
+      0.8006404033955602,
+      0.7938028761979975
+    ],
+    "seconds": 4.486
+  },
+  {
+    "number": 7,
+    "candidate": 539,
+    "phase": "Bayesian",
+    "spec": {
+      "family": "Histogram boosting",
+      "numeric": "median",
+      "category": "most_frequent",
+      "scale": "standard",
+      "keep": 100,
+      "rare": 5,
+      "leaf": 60,
+      "nodes": 7,
+      "rounds": 150,
+      "rate": 0.12,
+      "l2": 10.0
+    },
+    "auc": 0.7989004010452073,
+    "folds": [
+      0.8013795282494962,
+      0.7984590806690723,
+      0.7968625942170533
+    ],
+    "seconds": 4.864
+  },
+  {
+    "number": 8,
+    "candidate": 404,
+    "phase": "Bayesian",
+    "spec": {
+      "family": "Histogram boosting",
+      "numeric": "mean",
+      "category": "most_frequent",
+      "scale": "robust",
+      "keep": 90,
+      "rare": 20,
+      "leaf": 100,
+      "nodes": 15,
+      "rounds": 150,
+      "rate": 0.12,
+      "l2": 10.0
+    },
+    "auc": 0.7958399500966263,
+    "folds": [
+      0.7989984476552657,
+      0.796216689701397,
+      0.7923047129332164
+    ],
+    "seconds": 4.822
+  },
+  {
+    "number": 9,
+    "candidate": 443,
+    "phase": "Bayesian",
+    "spec": {
+      "family": "Histogram boosting",
+      "numeric": "median",
+      "category": "most_frequent",
+      "scale": "standard",
+      "keep": 55,
+      "rare": 5,
+      "leaf": 100,
+      "nodes": 31,
+      "rounds": 120,
+      "rate": 0.04,
+      "l2": 10.0
+    },
+    "auc": 0.7980260714371749,
+    "folds": [
+      0.8023189088100977,
+      0.7976315064331989,
+      0.7941277990682281
+    ],
+    "seconds": 3.809
+  },
+  {
+    "number": 10,
+    "candidate": 338,
+    "phase": "Bayesian",
+    "spec": {
+      "family": "Histogram boosting",
+      "numeric": "median",
+      "category": "most_frequent",
+      "scale": "none",
+      "keep": 55,
+      "rare": 75,
+      "leaf": 60,
+      "nodes": 31,
+      "rounds": 60,
+      "rate": 0.12,
+      "l2": 5.0
+    },
+    "auc": 0.7972137504327397,
+    "folds": [
+      0.8036588837571839,
+      0.7940902537161395,
+      0.7938921138248957
+    ],
+    "seconds": 2.108
+  },
+  {
+    "number": 11,
+    "candidate": 71,
+    "phase": "Bayesian",
+    "spec": {
+      "family": "Histogram boosting",
+      "numeric": "mean",
+      "category": "most_frequent",
+      "scale": "standard",
+      "keep": 100,
+      "rare": 5,
+      "leaf": 100,
+      "nodes": 23,
+      "rounds": 150,
+      "rate": 0.09,
+      "l2": 5.0
+    },
+    "auc": 0.7947797053086748,
+    "folds": [
+      0.7982017809191781,
+      0.7934870388881067,
+      0.7926502961187399
+    ],
+    "seconds": 5.488
+  },
+  {
+    "number": 12,
+    "candidate": 314,
+    "phase": "Bayesian",
+    "spec": {
+      "family": "Histogram boosting",
+      "numeric": "mean",
+      "category": "most_frequent",
+      "scale": "standard",
+      "keep": 90,
+      "rare": 75,
+      "leaf": 100,
+      "nodes": 15,
+      "rounds": 60,
+      "rate": 0.12,
+      "l2": 10.0
+    },
+    "auc": 0.7984501195684631,
+    "folds": [
+      0.8009540419168757,
+      0.7994647982661266,
+      0.7949315185223875
+    ],
+    "seconds": 2.565
+  },
+  {
+    "number": 13,
+    "candidate": 38,
+    "phase": "Bayesian",
+    "spec": {
+      "family": "Histogram boosting",
+      "numeric": "mean",
+      "category": "most_frequent",
+      "scale": "none",
+      "keep": 100,
+      "rare": 75,
+      "leaf": 30,
+      "nodes": 7,
+      "rounds": 120,
+      "rate": 0.12,
+      "l2": 10.0
+    },
+    "auc": 0.7983474264617927,
+    "folds": [
+      0.7984269700585567,
+      0.800532040456714,
+      0.7960832688701072
+    ],
+    "seconds": 3.683
+  },
+  {
+    "number": 14,
+    "candidate": 476,
+    "phase": "Bayesian",
+    "spec": {
+      "family": "Histogram boosting",
+      "numeric": "median",
+      "category": "most_frequent",
+      "scale": "none",
+      "keep": 100,
+      "rare": 20,
+      "leaf": 30,
+      "nodes": 7,
+      "rounds": 90,
+      "rate": 0.06,
+      "l2": 10.0
+    },
+    "auc": 0.7960101280350438,
+    "folds": [
+      0.797609352601138,
+      0.7966878527551774,
+      0.7937331787488162
+    ],
+    "seconds": 3.084
+  },
+  {
+    "number": 15,
+    "candidate": 437,
+    "phase": "Bayesian",
+    "spec": {
+      "family": "Histogram boosting",
+      "numeric": "mean",
+      "category": "most_frequent",
+      "scale": "standard",
+      "keep": 55,
+      "rare": 20,
+      "leaf": 60,
+      "nodes": 23,
+      "rounds": 90,
+      "rate": 0.09,
+      "l2": 10.0
+    },
+    "auc": 0.7988187831195986,
+    "folds": [
+      0.8043229593935194,
+      0.7972528169593144,
+      0.7948805730059623
+    ],
+    "seconds": 2.943
+  },
+  {
+    "number": 16,
+    "candidate": 368,
+    "phase": "Bayesian",
+    "spec": {
+      "family": "Histogram boosting",
+      "numeric": "mean",
+      "category": "most_frequent",
+      "scale": "none",
+      "keep": 55,
+      "rare": 5,
+      "leaf": 30,
+      "nodes": 15,
+      "rounds": 60,
+      "rate": 0.12,
+      "l2": 5.0
+    },
+    "auc": 0.7978767474180759,
+    "folds": [
+      0.8002992592737642,
+      0.7990825409466291,
+      0.7942484420338346
+    ],
+    "seconds": 1.766
+  },
+  {
+    "number": 17,
+    "candidate": 392,
+    "phase": "Bayesian",
+    "spec": {
+      "family": "Histogram boosting",
+      "numeric": "median",
+      "category": "constant",
+      "scale": "none",
+      "keep": 55,
+      "rare": 5,
+      "leaf": 100,
+      "nodes": 23,
+      "rounds": 60,
+      "rate": 0.12,
+      "l2": 10.0
+    },
+    "auc": 0.79656989258821,
+    "folds": [
+      0.7990795953996697,
+      0.7964293498945535,
+      0.794200732470407
+    ],
+    "seconds": 2.167
+  },
+  {
+    "number": 18,
+    "candidate": 458,
+    "phase": "Bayesian",
+    "spec": {
+      "family": "Histogram boosting",
+      "numeric": "median",
+      "category": "most_frequent",
+      "scale": "robust",
+      "keep": 55,
+      "rare": 75,
+      "leaf": 15,
+      "nodes": 23,
+      "rounds": 150,
+      "rate": 0.12,
+      "l2": 10.0
+    },
+    "auc": 0.7942754636242514,
+    "folds": [
+      0.7986928990164445,
+      0.7925249651699444,
+      0.791608526686365
+    ],
+    "seconds": 3.444
+  },
+  {
+    "number": 19,
+    "candidate": 149,
+    "phase": "Bayesian",
+    "spec": {
+      "family": "Histogram boosting",
+      "numeric": "mean",
+      "category": "most_frequent",
+      "scale": "none",
+      "keep": 75,
+      "rare": 75,
+      "leaf": 100,
+      "nodes": 31,
+      "rounds": 90,
+      "rate": 0.06,
+      "l2": 10.0
+    },
+    "auc": 0.7988508660723963,
+    "folds": [
+      0.8039761316106889,
+      0.7988230424081596,
+      0.7937534241983404
+    ],
+    "seconds": 3.955
+  },
+  {
+    "number": 20,
+    "candidate": 77,
+    "phase": "Bayesian",
+    "spec": {
+      "family": "Histogram boosting",
+      "numeric": "mean",
+      "category": "most_frequent",
+      "scale": "none",
+      "keep": 75,
+      "rare": 75,
+      "leaf": 30,
+      "nodes": 15,
+      "rounds": 120,
+      "rate": 0.12,
+      "l2": 10.0
+    },
+    "auc": 0.7960972083599435,
+    "folds": [
+      0.7985487331617392,
+      0.7979212486862238,
+      0.7918216432318674
+    ],
+    "seconds": 3.846
+  },
+  {
+    "number": 21,
+    "candidate": 515,
+    "phase": "Bayesian",
+    "spec": {
+      "family": "Histogram boosting",
+      "numeric": "mean",
+      "category": "most_frequent",
+      "scale": "none",
+      "keep": 90,
+      "rare": 20,
+      "leaf": 100,
+      "nodes": 15,
+      "rounds": 60,
+      "rate": 0.12,
+      "l2": 1.0
+    },
+    "auc": 0.79833210408606,
+    "folds": [
+      0.8023288241019755,
+      0.7986203389934576,
+      0.7940471491627469
+    ],
+    "seconds": 2.396
+  },
+  {
+    "number": 22,
+    "candidate": 200,
+    "phase": "Bayesian",
+    "spec": {
+      "family": "Histogram boosting",
+      "numeric": "median",
+      "category": "most_frequent",
+      "scale": "none",
+      "keep": 90,
+      "rare": 75,
+      "leaf": 100,
+      "nodes": 23,
+      "rounds": 90,
+      "rate": 0.12,
+      "l2": 5.0
+    },
+    "auc": 0.7961263042792049,
+    "folds": [
+      0.8009298552425468,
+      0.7953291673619125,
+      0.7921198902331553
+    ],
+    "seconds": 3.642
+  },
+  {
+    "number": 23,
+    "candidate": 257,
+    "phase": "Bayesian",
+    "spec": {
+      "family": "Histogram boosting",
+      "numeric": "mean",
+      "category": "most_frequent",
+      "scale": "none",
+      "keep": 90,
+      "rare": 20,
+      "leaf": 30,
+      "nodes": 7,
+      "rounds": 150,
+      "rate": 0.12,
+      "l2": 10.0
+    },
+    "auc": 0.7984794782360449,
+    "folds": [
+      0.7999372059172138,
+      0.7989365081959636,
+      0.7965647205949574
+    ],
+    "seconds": 3.999
+  },
+  {
+    "number": 24,
+    "candidate": 101,
+    "phase": "Bayesian",
+    "spec": {
+      "family": "Histogram boosting",
+      "numeric": "median",
+      "category": "most_frequent",
+      "scale": "none",
+      "keep": 55,
+      "rare": 5,
+      "leaf": 15,
+      "nodes": 7,
+      "rounds": 60,
+      "rate": 0.12,
+      "l2": 5.0
+    },
+    "auc": 0.7971555724230758,
+    "folds": [
+      0.7977307008385516,
+      0.7978325503848254,
+      0.7959034660458504
+    ],
+    "seconds": 1.797
+  },
+  {
+    "number": 25,
+    "candidate": 80,
+    "phase": "Bayesian",
+    "spec": {
+      "family": "Histogram boosting",
+      "numeric": "mean",
+      "category": "most_frequent",
+      "scale": "none",
+      "keep": 100,
+      "rare": 5,
+      "leaf": 100,
+      "nodes": 23,
+      "rounds": 120,
+      "rate": 0.04,
+      "l2": 5.0
+    },
+    "auc": 0.7990842004097048,
+    "folds": [
+      0.8044184614935282,
+      0.7998476778842776,
+      0.7929864618513086
+    ],
+    "seconds": 5.417
+  },
+  {
+    "number": 26,
+    "candidate": 521,
+    "phase": "Bayesian",
+    "spec": {
+      "family": "Histogram boosting",
+      "numeric": "mean",
+      "category": "constant",
+      "scale": "none",
+      "keep": 100,
+      "rare": 5,
+      "leaf": 100,
+      "nodes": 15,
+      "rounds": 150,
+      "rate": 0.09,
+      "l2": 10.0
+    },
+    "auc": 0.7972367063386206,
+    "folds": [
+      0.7984387107598175,
+      0.7992453757609363,
+      0.7940260324951081
+    ],
+    "seconds": 5.614
+  },
+  {
+    "number": 27,
+    "candidate": 218,
+    "phase": "Bayesian",
+    "spec": {
+      "family": "Histogram boosting",
+      "numeric": "median",
+      "category": "constant",
+      "scale": "standard",
+      "keep": 55,
+      "rare": 5,
+      "leaf": 30,
+      "nodes": 31,
+      "rounds": 90,
+      "rate": 0.12,
+      "l2": 10.0
+    },
+    "auc": 0.7940570506257655,
+    "folds": [
+      0.797750821828345,
+      0.7932180814101055,
+      0.7912022486388461
+    ],
+    "seconds": 2.876
+  },
+  {
+    "number": 28,
+    "candidate": 380,
+    "phase": "Bayesian",
+    "spec": {
+      "family": "Histogram boosting",
+      "numeric": "median",
+      "category": "most_frequent",
+      "scale": "standard",
+      "keep": 100,
+      "rare": 20,
+      "leaf": 60,
+      "nodes": 31,
+      "rounds": 90,
+      "rate": 0.06,
+      "l2": 10.0
+    },
+    "auc": 0.7996072216846023,
+    "folds": [
+      0.8059197362515766,
+      0.7989580812159484,
+      0.793943847586282
+    ],
+    "seconds": 4.557
+  },
+  {
+    "number": 29,
+    "candidate": 401,
+    "phase": "Bayesian",
+    "spec": {
+      "family": "Histogram boosting",
+      "numeric": "median",
+      "category": "most_frequent",
+      "scale": "standard",
+      "keep": 100,
+      "rare": 5,
+      "leaf": 60,
+      "nodes": 31,
+      "rounds": 90,
+      "rate": 0.04,
+      "l2": 10.0
+    },
+    "auc": 0.799565555332542,
+    "folds": [
+      0.8050485181368112,
+      0.7994937973833751,
+      0.79415435047744
+    ],
+    "seconds": 5.355
+  },
+  {
+    "number": 30,
+    "candidate": 290,
+    "phase": "Bayesian",
+    "spec": {
+      "family": "Histogram boosting",
+      "numeric": "median",
+      "category": "most_frequent",
+      "scale": "standard",
+      "keep": 75,
+      "rare": 20,
+      "leaf": 30,
+      "nodes": 31,
+      "rounds": 60,
+      "rate": 0.12,
+      "l2": 1.0
+    },
+    "auc": 0.7960473276656584,
+    "folds": [
+      0.7991049022115747,
+      0.7950173957365572,
+      0.7940196850488433
+    ],
+    "seconds": 2.996
+  }
+]

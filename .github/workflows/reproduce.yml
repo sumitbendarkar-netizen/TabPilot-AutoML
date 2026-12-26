@@ -1,0 +1,47 @@
+name: Reproduce benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tabpilot/**", "tests/**", "requirements.txt", "Dockerfile", ".dockerignore", ".github/workflows/reproduce.yml", "results/**"]
+  pull_request:
+    paths: ["tabpilot/**", "tests/**", "requirements.txt", "Dockerfile", "results/**"]
+permissions:
+  contents: read
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and test
+        run: |
+          docker build -t tabpilot .
+          docker run --rm tabpilot python -m unittest discover -s tests -v
+      - name: Train and evaluate from scratch
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir -p replay
+          docker run --rm -v "$PWD/replay:/app/replay" tabpilot
+          docker run --rm -v "$PWD/replay:/app/replay:ro" tabpilot python -m tabpilot.predict replay/examples.csv --model replay/winner.joblib
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          def get(path):
+              return json.loads(Path(path,"metrics.json").read_text())
+          actual,expected=get("replay"),get("results")
+          for name in ["winner","baseline"]:
+              for key in ["auc","ap"]:
+                  diff=abs(actual[name][key]-expected[name][key])
+                  print(name,key,actual[name][key],"absolute difference",diff)
+                  if diff>.005:
+                      raise SystemExit("Check divergence from the recorded experiment")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: tabpilot-models-and-metrics
+          path: replay/
+          retention-days: 30
